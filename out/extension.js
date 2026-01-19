@@ -41,14 +41,14 @@ function activate(context) {
     const diagnosticCollection = vscode.languages.createDiagnosticCollection("ps");
     context.subscriptions.push(diagnosticCollection);
     context.subscriptions.push(vscode.workspace.onDidSaveTextDocument((document) => {
-        if (document.languageId === "phpscript" ||
+        if (document.languageId === "phirescript" ||
             document.fileName.endsWith(".ps")) {
             runValidation(document, diagnosticCollection);
         }
     }));
 }
 function runValidation(document, collection) {
-    vscode.window.showInformationMessage(`Validating PHPScript++ (.ps): ${document.fileName}`);
+    vscode.window.showInformationMessage(`Validating PHire Script (.ps): ${document.fileName}`);
     collection.clear();
 }
 function deactivate() { }

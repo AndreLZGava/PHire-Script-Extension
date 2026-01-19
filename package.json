@@ -1,7 +1,7 @@
 {
-  "name": "phpscript-vscode",
-  "displayName": "phpscript-vscode",
-  "description": "Suport for PHPScript language",
+  "name": "phirescript-vscode",
+  "displayName": "phirescript-vscode",
+  "description": "Suport for PHire Script language",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.100.0"
@@ -11,21 +11,21 @@
   ],
   "main": "./out/extension.js",
   "activationEvents": [
-    "onLanguage:phpscript"
+    "onLanguage:phirescript"
   ],
   "contributes": {
     "commands": [
       {
-        "command": "phpscript-vscode.helloWorld",
+        "command": "phirescript-vscode.helloWorld",
         "title": "Hello World"
       }
     ],
     "languages": [
       {
-        "id": "phpscript",
+        "id": "phirescript",
         "aliases": [
-          "PHPScript",
-          "phpscript"
+          "PHireScript",
+          "phirescript"
         ],
         "extensions": [
           ".ps"
@@ -35,9 +35,9 @@
     ],
     "grammars": [
       {
-        "language": "phpscript",
+        "language": "phirescript",
         "scopeName": "source.ps",
-        "path": "./syntaxes/phpscript.tmLanguage.json"
+        "path": "./syntaxes/phirescript.tmLanguage.json"
       }
     ]
   },

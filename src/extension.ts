@@ -9,7 +9,7 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.workspace.onDidSaveTextDocument((document) => {
       if (
-        document.languageId === "phpscript" ||
+        document.languageId === "phirescript" ||
         document.fileName.endsWith(".ps")
       ) {
         runValidation(document, diagnosticCollection);
@@ -23,7 +23,7 @@ function runValidation(
   collection: vscode.DiagnosticCollection
 ) {
   vscode.window.showInformationMessage(
-    `Validating PHPScript++ (.ps): ${document.fileName}`
+    `Validating PHire Script (.ps): ${document.fileName}`
   );
 
   collection.clear();
