@@ -1,7 +1,8 @@
 {
   "name": "phirescript-vscode",
   "displayName": "phirescript-vscode",
-  "description": "Suport for PHire Script language",
+  "description": "Support for PHire Script language",
+  "publisher": "phirescript-dev",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.100.0"
@@ -9,6 +10,18 @@
   "categories": [
     "Other"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndreLZGava/PHire-Script-Extension.git"
+},
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
   "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage:phirescript"
@@ -20,17 +33,40 @@
         "title": "Hello World"
       }
     ],
+    "snippets": [
+      {
+        "language": "phirescript",
+        "path": "./src/snippets.json"
+      }
+    ],
     "languages": [
       {
         "id": "phirescript",
         "aliases": [
-          "PHireScript",
+          "PHire Script",
           "phirescript"
         ],
         "extensions": [
           ".ps"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/phire_ps.svg",
+          "dark": "./icons/phire_ps.svg"
+        }
+      },
+      {
+        "id": "phirescript-test",
+        "extensions": [
+          ".pst"
+        ],
+        "aliases": [
+          "PHire Script Test"
+        ],
+        "icon": {
+          "light": "./icons/phire_pst.svg",
+          "dark": "./icons/phire_pst.svg"
+        }
       }
     ],
     "grammars": [
@@ -38,13 +74,13 @@
         "language": "phirescript",
         "scopeName": "source.ps",
         "path": "./syntaxes/phirescript.tmLanguage.json"
+      },
+      {
+        "language": "phirescript-test",
+        "scopeName": "source.ps",
+        "path": "./syntaxes/phirescript.tmLanguage.json"
       }
     ]
-  },
-  "scripts": {
-    "lint": "eslint .",
-    "pretest": "npm run lint",
-    "test": "vscode-test"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",

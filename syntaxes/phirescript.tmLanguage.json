@@ -1,0 +1,217 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PHireScript",
+  "scopeName": "source.ps",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#packages" },
+    { "include": "#imports" },
+    { "include": "#entities" },
+    { "include": "#accessors" },
+    { "include": "#arrow-functions" },
+    { "include": "#object-literal" },
+    { "include": "#types" },
+    { "include": "#keywords" },
+    { "include": "#strings" },
+    { "include": "#variables" },
+    { "include": "#constants" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "packages": {
+      "begin": "\\b(pkg)\\b",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.ps" }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "entity.name.type.module.ps",
+          "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "punctuation.separator.inheritance.ps",
+          "match": "\\."
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "name": "meta.import.ps",
+          "begin": "\\b(use)\\b",
+          "beginCaptures": { "1": { "name": "keyword.control.ps" } },
+          "end": "$",
+          "patterns": [
+            { "name": "punctuation.section.braces.ps", "match": "\\{|\\}" },
+            { "name": "keyword.control.as.ps", "match": "\\bas\\b" },
+            { "name": "punctuation.separator.ps", "match": ",|\\." },
+            {
+              "name": "entity.name.type.module.ps",
+              "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+            }
+          ]
+        },
+        {
+          "name": "meta.import.external.ps",
+          "begin": "\\b(external)\\b",
+          "beginCaptures": { "1": { "name": "keyword.control.ps" } },
+          "end": "$",
+          "patterns": [
+            {
+              "name": "punctuation.separator.namespace.php",
+              "match": "\\\\"
+            },
+            {
+              "name": "entity.name.type.class.php",
+              "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+            }
+          ]
+        }
+      ]
+    },
+    "entities": {
+      "patterns": [
+        {
+          "name": "meta.member.declaration.ps",
+          "match": "^\\s*([*+#])?\\s*(<)?\\s*([*+#])?\\s*(>)?\\s*([*+#])?\\s*(\\??[a-zA-Z_][a-zA-Z0-9_]*(?:\\s*\\|\\s*\\??[a-zA-Z_][a-zA-Z0-9_]*)*)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.modifier.visibility.ps" },
+            "2": { "name": "keyword.operator.accessor.ps" },
+            "3": { "name": "storage.modifier.visibility.ps" },
+            "4": { "name": "keyword.operator.accessor.ps" },
+            "5": { "name": "storage.modifier.visibility.ps" },
+            "6": { "name": "entity.name.type.ps" },
+            "7": { "name": "variable.other.property.ps" }
+          }
+        },
+        {
+          "name": "entity.name.type.class.ps",
+          "match": "(?<=\\b(class|immutable|type|interface|trait|enum)\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.ps",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*[!?]?\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "entity.name.type.primitive.ps",
+          "match": "\\b(Object|Array|Null|Bool|Int|Float|String|Void)\\b"
+        },
+        {
+          "name": "entity.name.type.metatype.ps",
+          "match": "\\b(Card|Currency|Date|DateTime|Time|Password|Phone)\\b"
+        },
+        {
+          "name": "entity.name.type.supertype.ps",
+          "match": "\\b(CardNumber|Color|Cron|Cvv|Duration|Email|ExpiryDate|Ipv4|Ipv6|Json|Mac|Slug|Url|Uuid)\\b"
+        },
+        {
+          "name": "entity.name.type.ps",
+          "match": "(\\?[A-Z][a-zA-Z0-9_]*|[A-Z][a-zA-Z0-9_]*(\\s*\\|\\s*[A-Z][a-zA-Z0-9_]*)*)"
+        }
+      ]
+    },
+    "object-literal": {
+      "patterns": [
+        {
+          "name": "variable.other.property.ps",
+          "match": "\\b[a-zA-Z_]\\w*(?=\\s*:)"
+        }
+      ]
+    },
+    "accessors": {
+      "patterns": [
+        {
+          "name": "keyword.operator.accessor.ps",
+          "match": "(<|>)"
+        }
+      ]
+    },
+    "arrow-functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.ps",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b(?=\\s*=\\s*\\()"
+        },
+        {
+          "name": "keyword.operator.arrow.ps",
+          "match": "=>"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.ps",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.ps",
+          "match": "//.*"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.ps",
+          "match": "\\b(if|else|return|match|new|import|pkg|use|external|this|self)\\b"
+        },
+        {
+          "name": "storage.type.ps",
+          "match": "\\b(var|val|fn|class|interface|trait|enum|immutable|type)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ps",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.ps", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.ps",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.ps", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.ps",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.numeric.ps", "match": "\\b\\d+(\\.\\d+)?\\b" },
+        {
+          "name": "constant.language.boolean.ps",
+          "match": "\\b(True|False|true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.ps",
+          "match": "\\b(Null|null)\\b"
+        }
+      ]
+    }
+  }
+}

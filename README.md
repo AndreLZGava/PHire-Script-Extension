@@ -1,65 +1,58 @@
-# phirescript-vscode README
+# PHire Script Support
 
-This is the README for your extension "phirescript-vscode". After writing up a brief description, we recommend including the following sections.
+Professional language support for **PHire Script** (`.ps`) and **PHire Script Test** (`.pst`). This extension provides a rich development environment for the PHire ecosystem, focusing on safety, clean syntax, and performance.
 
-## Features
+## 🌟 Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+### 🎨 Semantic Syntax Highlighting
+- Custom-built grammar for PHire Script entities: `immutable`, `type`, `trait`, `pkg`, and more.
+- Special handling for **SuperTypes** (e.g., `CardNumber`) and **MetaTypes**.
+- Support for PHP external namespaces using the `external` keyword.
+- Clear distinction between functional code and test files.
 
-For example if there is an image subfolder under your extension project workspace:
+### 🛡️ Smart Validation (Linting)
+- **Visibility Control**: Errors if multiple modifiers (`*`, `+`, `#`) are used.
+- **Single Definition Rule**: Ensures only one class/type is defined per file (PHire Script best practice).
+- **Luhn Algorithm Check**: Real-time warning for invalid `CardNumber` literals.
 
-\!\[feature X\]\(images/feature-x.png\)
+### 🧹 Automatic Formatting
+- Built-in formatter to handle indentation and clean up whitespace.
+- Support for "Format on Save".
+- **Shortcuts**: `Shift + Alt + F` (Windows/Linux) or `Shift + Option + F` (macOS).
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### 🐺 Custom File Icons
+- **Unique Branding**: Custom Wolf head icons to differentiate your files.
+- **Visual Context**: Light Wolf icon for `.ps` files and Dark (Night) Wolf icon for `.pst` test files.
 
-## Requirements
-
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+### 💡 Hover Information
+- Quick documentation when hovering over keywords like `immutable`, `Card`, or `CardNumber`.
 
 ---
 
-## Working with Markdown
+## 🛠 Extension Settings
 
-You can author your README using Visual Studio Code.  Here are some useful editor keyboard shortcuts:
+This extension contributes the following settings:
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux)
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux)
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets
+* `editor.formatOnSave`: (Recommended) Enable this to keep your PHire Script files tidy automatically.
 
-## For more information
+## 📋 Requirements
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+* VS Code version `^1.80.0`
+* For code execution: PHP 8.x installed on your system (optional for the extension's core features).
 
-**Enjoy!**
+## 🚀 Known Issues
+
+- Nested union types in method returns are still being optimized for highlighting.
+
+## 📝 Release Notes
+
+### 0.1.0
+- Initial beta release.
+- Added Syntax Highlighting for `.ps` and `.pst`.
+- Implemented basic Linting and Luhn validation.
+- Added Document Formatter.
+- Custom Wolf Icons integration.
+
+---
+
+**Enjoy coding with PHire Script!**

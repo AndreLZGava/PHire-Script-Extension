@@ -1,17 +1,37 @@
 {
-    "comments": {
-        "lineComment": "//",
+  "comments": {
+    "lineComment": "//",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "'", "close": "'" },
+    { "open": "\"", "close": "\"" },
+    { "open": "/*", "close": " */", "notIn": ["string"] }
+  ],
+  "onEnterRules": [
+    {
+      "beforeText": { "pattern": "^\\s*/\\*\\*(?!/)(.*)$" },
+      "afterText": { "pattern": "^\\s*\\*/$" },
+      "action": { "indent": "none", "appendText": " * " }
     },
-    "brackets": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"]
-    ],
-    "autoClosingPairs": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"],
-        ["\"", "\""],
-        ["`", "`"]
-    ]
+    {
+      "beforeText": { "pattern": "^\\s* \\* (.*)$" },
+      "action": { "indent": "none", "appendText": "* " }
+    }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ]
 }

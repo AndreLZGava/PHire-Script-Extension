@@ -1,0 +1,44 @@
+{
+  "Package Definition": {
+    "prefix": "pkg",
+    "body": ["pkg ${1:Namespace.SubNamespace}"],
+    "description": "Define the package file"
+  },
+  "Immutable Class": {
+    "prefix": "immutable",
+    "body": ["immutable ${1:Name} {", "\t ${2:String} ${3:property} ", "}"],
+    "description": "Create a class immutable"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": ["class ${1:Name} {", "\t ${2:String} ${3:property} ", "}"],
+    "description": "Create a class"
+  },
+  "Type DTO": {
+    "prefix": "type",
+    "body": ["type ${1:Name} {", "\t${2:String} ${3:property}", "}"],
+    "description": "Create a class as DTO"
+  },
+  "Use Import": {
+    "prefix": "use",
+    "body": ["use ${1:Package.Class}"],
+    "description": "Import a PHireScript object"
+  },
+  "Use External": {
+    "prefix": "external",
+    "body": ["external ${1:Package\\Class}"],
+    "description": "Import a PHP dependency"
+  },
+  "New Card MetaType": {
+    "prefix": "Card",
+    "body": [
+      "Card(",
+      "\tnumber: ${1:cardNumber},",
+      "\tcvv: ${2:cvv},",
+      "\tholder_name: \"${3:NAME}\",",
+      "\texpiry: \"${4:MM/YY}\"",
+      ")"
+    ],
+    "description": "Instantiate a new MetaType Card"
+  }
+}
