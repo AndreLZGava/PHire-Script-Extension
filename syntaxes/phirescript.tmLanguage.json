@@ -4,6 +4,8 @@
   "scopeName": "source.ps",
   "patterns": [
     { "include": "#comments" },
+    { "include": "#strings" },
+
     { "include": "#packages" },
     { "include": "#imports" },
     { "include": "#entities" },
@@ -11,11 +13,11 @@
     { "include": "#arrow-functions" },
     { "include": "#object-literal" },
     { "include": "#types" },
+    { "include": "#inheritance" },
     { "include": "#keywords" },
-    { "include": "#strings" },
-    { "include": "#variables" },
     { "include": "#constants" },
-    { "include": "#functions" }
+    { "include": "#functions" },
+    { "include": "#variables" }
   ],
   "repository": {
     "packages": {
@@ -70,11 +72,35 @@
         }
       ]
     },
+    "inheritance": {
+      "patterns": [
+        {
+          "name": "keyword.control.inheritance.phirescript",
+          "match": "\\b(extends|implements|with)\\b"
+        }
+      ]
+    },
     "entities": {
       "patterns": [
         {
+          "name": "meta.class.declaration.ps",
+          "begin": "\\b(class|immutable|type|interface|trait|enum)\\b",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.phirescript" }
+          },
+          "patterns": [
+            { "include": "#inheritance" },
+
+            {
+              "name": "entity.name.type.class.ps",
+              "match": "[A-Z][a-zA-Z0-9_]*"
+            }
+          ],
+          "end": "(?=\\{|$)"
+        },
+        {
           "name": "meta.member.declaration.ps",
-          "match": "^\\s*([*+#])?\\s*(<)?\\s*([*+#])?\\s*(>)?\\s*([*+#])?\\s*(\\??[a-zA-Z_][a-zA-Z0-9_]*(?:\\s*\\|\\s*\\??[a-zA-Z_][a-zA-Z0-9_]*)*)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "match": "^\\s*([*+#])?\\s*(<|>)?\\s*([*+#])?\\s*(<|>)?\\s*([*+#])?\\s*(\\??(?!return\\b|this\\b|self\\b|super\\b|if\\b|else\\b|elseif\\b)[A-Z][a-zA-Z0-9_]*(?:\\s*\\|\\s*\\??[A-Z][a-zA-Z0-9_]*)*)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
           "captures": {
             "1": { "name": "storage.modifier.visibility.ps" },
             "2": { "name": "keyword.operator.accessor.ps" },
@@ -95,7 +121,7 @@
       "patterns": [
         {
           "name": "entity.name.function.ps",
-          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*[!?]?\\b(?=\\s*\\()"
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?:[!?])?(?=[ \\t]*\\()"
         }
       ]
     },
@@ -163,12 +189,23 @@
     "keywords": {
       "patterns": [
         {
-          "name": "keyword.control.ps",
-          "match": "\\b(if|else|return|match|new|import|pkg|use|external|this|self)\\b"
+          "name": "keyword.control.phirescript",
+          "comment": "T_KEYWORD - pink (control, flow and structure)",
+          "match": "\\b(class|interface|trait|type|extends|with|implements|inject|async|spawn|constructor|return|immutable|if|else|elseif|this|self|super|pkg|use|as|external|abstract|schedule|cache|singleton|scoped|transient)\\b"
         },
         {
-          "name": "storage.type.ps",
-          "match": "\\b(var|val|fn|class|interface|trait|enum|immutable|type)\\b"
+          "name": "support.type.primitive.phirescript",
+          "comment": "T_TYPE - Blue (Types)",
+          "match": "\\b(Int|String|Float|Bool|Object|Array|Void|Null|Mixed|Any|Date|DateTime|Time|Email|Ipv4|Ipv6)\\b"
+        },
+        {
+          "name": "constant.language.phirescript",
+          "comment": "T_BOOL - Blue constants",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "keyword.operator.accessor.phirescript",
+          "match": "(\\+>|<>|#>|\\*>|\\+<|><|#<|\\*<)"
         }
       ]
     },
@@ -196,7 +233,7 @@
       "patterns": [
         {
           "name": "variable.other.ps",
-          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+          "match": "\\b(?!class\\b|type\\b|immutable\\b|interface\\b|trait\\b|enum\\b|if\\b|else\\b|return\\b)[a-zA-Z_][a-zA-Z0-9_]*\\b"
         }
       ]
     },
