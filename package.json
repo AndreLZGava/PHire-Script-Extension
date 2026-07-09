@@ -32,8 +32,28 @@
       {
         "command": "phirescript-vscode.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "phirescript.goToImport",
+        "title": "PHireScript: Go to Import"
       }
     ],
+    "keybindings": [
+      {
+        "command": "phirescript.goToImport",
+        "key": "alt+click",
+        "when": "editorTextFocus && resourceExtname == .ps"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "phirescript.goToImport",
+          "when": "editorTextFocus && resourceExtname == .ps",
+          "group": "navigation"
+        }
+      ]
+    },
     "snippets": [
       {
         "language": "phirescript",

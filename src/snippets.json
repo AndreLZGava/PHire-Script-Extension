@@ -6,28 +6,72 @@
   },
   "Immutable Class": {
     "prefix": "immutable",
-    "body": ["immutable ${1:Name} {", "\t ${2:String} ${3:property} ", "}"],
-    "description": "Create a class immutable"
+    "body": ["immutable ${1:Name} {", "\t${2:String} ${3:property}", "}"],
+    "description": "Create an immutable class"
   },
   "Class": {
     "prefix": "class",
-    "body": ["class ${1:Name} {", "\t ${2:String} ${3:property} ", "}"],
+    "body": ["class ${1:Name} {", "\t${2:String} ${3:property}", "}"],
     "description": "Create a class"
   },
   "Type DTO": {
     "prefix": "type",
     "body": ["type ${1:Name} {", "\t${2:String} ${3:property}", "}"],
-    "description": "Create a class as DTO"
+    "description": "Create a DTO type"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": ["interface ${1:Name} {", "\t${2:String} ${3:method}(${4:String} ${5:param}): ${6:Void}", "}"],
+    "description": "Create an interface"
+  },
+  "Trait": {
+    "prefix": "trait",
+    "body": ["trait ${1:Name} {", "\t${2:String} ${3:property}", "}"],
+    "description": "Create a trait"
   },
   "Use Import": {
     "prefix": "use",
     "body": ["use ${1:Package.Class}"],
     "description": "Import a PHireScript object"
   },
+  "Use Import Group": {
+    "prefix": "useg",
+    "body": ["use ${1:Package}.{${2:Class}}"],
+    "description": "Import multiple PHireScript objects from a package"
+  },
   "Use External": {
     "prefix": "external",
-    "body": ["external ${1:Package\\Class}"],
+    "body": ["external ${1:Package\\\\Class}"],
     "description": "Import a PHP dependency"
+  },
+  "Arrow Function": {
+    "prefix": "arrow",
+    "body": ["${1:name} = (${2:String} ${3:param}): ${4:Void} => {", "\t${5:// body}", "}"],
+    "description": "Create an arrow function"
+  },
+  "Try Handle Always": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1:// risky code}",
+      "} handle (${2:Exception} ${3:e}) {",
+      "\t${4:// handle error}",
+      "} always {",
+      "\t${5:// cleanup}",
+      "}"
+    ],
+    "description": "try/handle/always block (PHP try/catch/finally)"
+  },
+  "Try Handle": {
+    "prefix": "tryh",
+    "body": [
+      "try {",
+      "\t${1:// risky code}",
+      "} handle (${2:Exception} ${3:e}) {",
+      "\t${4:// handle error}",
+      "}"
+    ],
+    "description": "try/handle block (PHP try/catch)"
   },
   "New Card MetaType": {
     "prefix": "Card",
@@ -40,5 +84,23 @@
       ")"
     ],
     "description": "Instantiate a new MetaType Card"
+  },
+  "Class with Constructor": {
+    "prefix": "classc",
+    "body": [
+      "class ${1:Name} {",
+      "\t${2:String} ${3:property}",
+      "",
+      "\tonCreate(${2:String} ${3:property}) {",
+      "\t\tthis.${3:property} = ${3:property}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a class with a constructor"
+  },
+  "Method": {
+    "prefix": "method",
+    "body": ["${1:String} ${2:methodName}(${3:String} ${4:param}): ${5:Void} {", "\t${6:// body}", "}"],
+    "description": "Create a method"
   }
 }

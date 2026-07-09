@@ -61,6 +61,10 @@
           "end": "$",
           "patterns": [
             {
+              "name": "keyword.control.ps",
+              "match": "\\bas\\b"
+            },
+            {
               "name": "punctuation.separator.namespace.php",
               "match": "\\\\"
             },
@@ -90,7 +94,10 @@
           },
           "patterns": [
             { "include": "#inheritance" },
-
+            {
+              "name": "keyword.control.phirescript",
+              "match": "\\b(as|singleton|scoped|transient|newable)\\b"
+            },
             {
               "name": "entity.name.type.class.ps",
               "match": "[A-Z][a-zA-Z0-9_]*"
@@ -129,7 +136,7 @@
       "patterns": [
         {
           "name": "entity.name.type.primitive.ps",
-          "match": "\\b(Object|Array|Null|Bool|Int|Float|String|Void)\\b"
+          "match": "\\b(Object|Array|Null|Bool|Int|Float|String|Void|Queue|List|Stack|Map|Struct|Mixed|Any)\\b"
         },
         {
           "name": "entity.name.type.metatype.ps",
@@ -191,12 +198,17 @@
         {
           "name": "keyword.control.phirescript",
           "comment": "T_KEYWORD - pink (control, flow and structure)",
-          "match": "\\b(class|interface|trait|type|extends|with|implements|inject|async|spawn|constructor|return|immutable|if|else|elseif|this|self|super|pkg|use|as|external|abstract|schedule|cache|singleton|scoped|transient)\\b"
+          "match": "\\b(class|interface|trait|type|extends|with|implements|inject|async|spawn|return|immutable|try|handle|always|if|else|elseif|this|self|super|pkg|use|as|external|abstract|schedule|cache|readonly|static|package|singleton|scoped|transient|newable)\\b"
+        },
+        {
+          "name": "support.function.magic.phirescript",
+          "comment": "T_MAGIC_METHODS - magic method names",
+          "match": "\\b(onCreate|onDestroy|onGet|onSet|onHas|onUnset|onCall|onStaticCall|toString|toSerialize|toUnserialize|beforeSerialize|afterUnserialize|onClone|toInspect)\\b"
         },
         {
           "name": "support.type.primitive.phirescript",
-          "comment": "T_TYPE - Blue (Types)",
-          "match": "\\b(Int|String|Float|Bool|Object|Array|Void|Null|Mixed|Any|Date|DateTime|Time|Email|Ipv4|Ipv6)\\b"
+          "comment": "T_PRIMITIVE - Blue (built-in types)",
+          "match": "\\b(Int|String|Float|Bool|Object|Array|Void|Null|Mixed|Any|Date|DateTime|Time|Email|Ipv4|Ipv6|Queue|List|Stack|Map|Struct)\\b"
         },
         {
           "name": "constant.language.phirescript",
