@@ -42,14 +42,14 @@
       {
         "command": "phirescript.goToImport",
         "key": "alt+click",
-        "when": "editorTextFocus && resourceExtname == .ps"
+        "when": "editorTextFocus && resourceExtname == .phs"
       }
     ],
     "menus": {
       "editor/context": [
         {
           "command": "phirescript.goToImport",
-          "when": "editorTextFocus && resourceExtname == .ps",
+          "when": "editorTextFocus && resourceExtname == .phs",
           "group": "navigation"
         }
       ]
@@ -68,37 +68,37 @@
           "phirescript"
         ],
         "extensions": [
-          ".ps"
+          ".phs"
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./icons/ps.png",
-          "dark": "./icons/ps.png"
+          "light": "./icons/phs.png",
+          "dark": "./icons/phs.png"
         }
       },
       {
         "id": "phirescript-test",
         "extensions": [
-          ".pst"
+          ".pht"
         ],
         "aliases": [
           "PHire Script Test"
         ],
         "icon": {
-          "light": "./icons/pst.png",
-          "dark": "./icons/pst.png"
+          "light": "./icons/pht.png",
+          "dark": "./icons/pht.png"
         }
       }
     ],
     "grammars": [
       {
         "language": "phirescript",
-        "scopeName": "source.ps",
+        "scopeName": "source.phs",
         "path": "./syntaxes/phirescript.tmLanguage.json"
       },
       {
         "language": "phirescript-test",
-        "scopeName": "source.ps",
+        "scopeName": "source.phs",
         "path": "./syntaxes/phirescript.tmLanguage.json"
       }
     ]

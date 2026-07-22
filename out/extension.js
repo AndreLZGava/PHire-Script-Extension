@@ -435,7 +435,7 @@ function resolveComposerClass(phpClass, wsRoot) {
 const SKIP_DIRS = new Set(["node_modules", "vendor", ".git", "src", "out"]);
 // Finds the workspace folder that contains a PHireScript.json, preferring
 // the one whose PHireScript.json `source` field points to a real directory
-// with .ps files. Falls back to the first folder that has a PHireScript.json.
+// with .phs files. Falls back to the first folder that has a PHireScript.json.
 // Returns the workspace root, not the source subdirectory.
 function findWorkspaceRoot() {
     const folders = vscode.workspace.workspaceFolders;
@@ -450,7 +450,7 @@ function findWorkspaceRoot() {
     // If no PHireScript.json found, return the first folder as best guess
     return folders[0].uri.fsPath;
 }
-// Resolves a fully-qualified package+class name to a .ps file path.
+// Resolves a fully-qualified package+class name to a .phs file path.
 // Strategy: full-workspace scan by pkg declaration — does not rely on the
 // `paths.source` field of PHireScript.json (which is often set to a transient
 // compiled-output directory during development).
@@ -463,7 +463,7 @@ function resolvePackageToFile(packageName, wsRoot) {
     const className = segments[segments.length - 1];
     return searchPsFileByPkg(pkgName, className, wsRoot);
 }
-// Recursively scans `dir` for .ps files whose `pkg` declaration matches pkgName
+// Recursively scans `dir` for .phs files whose `pkg` declaration matches pkgName
 // and that declare the given className as an entity.
 function searchPsFileByPkg(pkgName, className, dir) {
     let entries;
@@ -482,7 +482,7 @@ function searchPsFileByPkg(pkgName, className, dir) {
             if (found)
                 return found;
         }
-        else if (entry.name.endsWith(".ps")) {
+        else if (entry.name.endsWith(".phs")) {
             try {
                 const content = fs.readFileSync(full, "utf-8");
                 const pkgMatch = content.match(/^\s*pkg\s+([\w.]+)/m);
@@ -818,7 +818,7 @@ function escapeRegex(s) {
 // Activate
 // ---------------------------------------------------------------------------
 function activate(context) {
-    const diagnosticCollection = vscode.languages.createDiagnosticCollection("ps");
+    const diagnosticCollection = vscode.languages.createDiagnosticCollection("phs");
     context.subscriptions.push(diagnosticCollection);
     // Validation on save
     context.subscriptions.push(vscode.workspace.onDidSaveTextDocument((document) => {
@@ -868,7 +868,7 @@ function activate(context) {
         },
     }));
     // -------------------------------------------------------------------------
-    // Go-to-definition (ctrl+click): resolve package to .ps file
+    // Go-to-definition (ctrl+click): resolve package to .phs file
     // -------------------------------------------------------------------------
     context.subscriptions.push(vscode.languages.registerDefinitionProvider("phirescript", {
         provideDefinition(document, position) {
@@ -892,7 +892,7 @@ function activate(context) {
                     return resolvePhpClassToFile(phpClass, wsRoot);
                 }
             }
-            // ── use line: resolve to .ps source file ──
+            // ── use line: resolve to .phs source file ──
             const isUseLine = /^\s*use\b/.test(line);
             let packagePath = null;
             if (isUseLine) {
